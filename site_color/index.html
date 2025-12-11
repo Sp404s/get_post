@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветовые палитры - Вдохновение для вашего проекта</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="8" cy="8" r="6" fill="#FF4458"/>
+                    <circle cx="24" cy="8" r="6" fill="#6C5CE7"/>
+                    <circle cx="16" cy="22" r="6" fill="#00B894"/>
+                </svg>
+                <span>Palette</span>
+            </div>
+            <nav class="nav">
+                <a href="#generator">Генератор</a>
+                <a href="palettes.html">Мои палитры</a>
+                <a href="#how">Как это работает</a>
+            </nav>
+            <button class="btn-primary" onclick="scrollToGenerator()">Создать палитру</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Откройте красивые цветовые палитры</h1>
+                <p>Создавайте, изучайте и сохраняйте потрясающие цветовые комбинации для вашего проекта</p>
+                <button class="btn-large" onclick="scrollToGenerator()">Начать создание</button>
+            </div>
+            <div class="hero-grid">
+                <div class="palette-preview" style="--colors: #FF6B6B, #4ECDC4, #45B7D1"></div>
+                <div class="palette-preview" style="--colors: #F38181, #AA96DA, #FCBAD3"></div>
+                <div class="palette-preview" style="--colors: #A8E6CF, #FFD3B6, #FFAAA5"></div>
+                <div class="palette-preview" style="--colors: #667BC6, #DA7297, #FADA7A"></div>
+            </div>
+        </section>
+
+        <section id="generator" class="generator-section">
+            <div class="generator-container">
+                <h2>Генератор</h2>
+                <p class="subtitle">Нажмите "Создать" для генерации новых красивых цветовых палитр</p>
+                
+                <div class="palette-display" id="paletteDisplay">
+                    <div class="color-box" style="background-color: #FF6B6B" data-color="#FF6B6B">
+                        <button class="lock-btn" onclick="toggleLock(0)">🔓</button>
+                        <span class="hex">#FF6B6B</span>
+                    </div>
+                    <div class="color-box" style="background-color: #4ECDC4" data-color="#4ECDC4">
+                        <button class="lock-btn" onclick="toggleLock(1)">🔓</button>
+                        <span class="hex">#4ECDC4</span>
+                    </div>
+                    <div class="color-box" style="background-color: #45B7D1" data-color="#45B7D1">
+                        <button class="lock-btn" onclick="toggleLock(2)">🔓</button>
+                        <span class="hex">#45B7D1</span>
+                    </div>
+                    <div class="color-box" style="background-color: #96CEB4" data-color="#96CEB4">
+                        <button class="lock-btn" onclick="toggleLock(3)">🔓</button>
+                        <span class="hex">#96CEB4</span>
+                    </div>
+                    <div class="color-box" style="background-color: #FFEAA7" data-color="#FFEAA7">
+                        <button class="lock-btn" onclick="toggleLock(4)">🔓</button>
+                        <span class="hex">#FFEAA7</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-generate" onclick="generatePalette()">Создать палитру</button>
+                    <button class="btn-secondary" onclick="savePalette()">Сохранить палитру</button>
+                    <button class="btn-secondary" onclick="exportPalette()">Экспорт JSON</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Translated harmony section -->
+        <section class="harmony-section">
+            <h2>Гармоничные палитры</h2>
+            <p class="harmony-desc">Создавайте цветовые палитры на основе теории гармонии цветов. Выберите режим и нажмите кнопку для создания гармоничной палитры!</p>
+            
+            <div class="harmony-modes">
+                <button class="harmony-btn active" onclick="generateHarmony('complementary')">Дополнительные</button>
+                <button class="harmony-btn" onclick="generateHarmony('analogous')">Аналогичные</button>
+                <button class="harmony-btn" onclick="generateHarmony('triadic')">Триадные</button>
+                <button class="harmony-btn" onclick="generateHarmony('tetradic')">Тетрадные</button>
+                <button class="harmony-btn" onclick="generateHarmony('monochromatic')">Монохроматические</button>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-generate" onclick="applyHarmonyToPalette()">Применить к палитре</button>
+                <button class="btn-secondary" onclick="saveHarmonyPalette()">Сохранить гармонию</button>
+            </div>
+
+            <div class="harmony-preview" id="harmonyPreview"></div>
+        </section>
+
+        <section id="how" class="how-section">
+            <h2>Как это работает</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Создать</h3>
+                    <p>Нажмите кнопку "Создать" для генерации случайной красивой цветовой палитры</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Заблокировать цвета</h3>
+                    <p>Заблокируйте понравившиеся цвета и пересоздавайте для сохранения выбранных оттенков</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Гармонии</h3>
+                    <p>Используйте теорию цвета для генерации гармоничных палитр на основе цветовых отношений</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Сохранить и поделиться</h3>
+                    <p>Сохраняйте ваши палитры и экспортируйте их в JSON для ваших дизайн-проектов</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма обратной связи -->
+        <section class="feedback-section">
+            <h2>Обратная связь</h2>
+            <p class="subtitle">Поделитесь своими впечатлениями или предложениями</p>
+            
+            <form id="feedbackForm">
+                <label>Имя</label>
+                <input type="text" id="name" required
+                       style="width:100%; padding:10px; margin:8px 0 16px; border-radius:8px; border:1px solid #ccc;">
+
+                <label>Email</label>
+                <input type="email" id="email" required
+                       style="width:100%; padding:10px; margin:8px 0 16px; border-radius:8px; border:1px solid #ccc;">
+
+                <label>Отзыв</label>
+                <textarea id="message" rows="4" required
+                          style="width:100%; padding:10px; margin:8px 0 16px; border-radius:8px; border:1px solid #ccc;"></textarea>
+
+                <button type="submit"
+                        style="width:100%; padding:12px; background:#4a7dff; border:none;
+                               color:white; border-radius:8px; cursor:pointer; font-size:16px;">
+                    Отправить
+                </button>
+            </form>
+
+            <p id="status" style="text-align:center; margin-top:15px;"></p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Цветовые палитры. Создано с любовью для дизайнеров.</p>
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">GitHub</a>
+            <a href="#">Dribbble</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+    // Обработка формы обратной связи
+    document.getElementById("feedbackForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        // Вставьте сюда ваш токен и ID чата
+        const BOT_TOKEN = "8515128955:AAGssGmCid8jblIPxRsY1Vrp3bzFLB2C030";
+        const CHAT_ID = "-5048091501";
+
+        const text =
+            "📝 Новый отзыв с сайта:\n\n" +
+            "👤 Имя: " + name + "\n" +
+            "📧 Email: " + email + "\n" +
+            "💬 Отзыв:\n" + message;
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: text,
+                    parse_mode: "HTML"
+                })
+            });
+
+            if (response.ok) {
+                document.getElementById("status").innerText = "Спасибо! Ваш отзыв отправлен.";
+                document.getElementById("feedbackForm").reset();
+            } else {
+                document.getElementById("status").innerText = "Ошибка отправки.";
+            }
+        } catch (err) {
+            document.getElementById("status").innerText = "Сеть недоступна.";
+        }
+    });
+    </script>
+</body>
+</html>
